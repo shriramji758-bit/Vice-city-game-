@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vice City 3D</title>
+<style>
+body { margin:0; overflow:hidden; background:#87ceeb; }
+#controls {
+position:fixed; bottom:25px; left:0; width:100%;
+display:flex; justify-content:space-around;
+}
+button {
+font-size:25px; padding:15px 22px;
+border:0; border-radius:12px;
+background:#222; color:white;
+touch-action:none;
+}
+</style>
+</head>
+<body>
+
+<div id="controls">
+<button id="left">⬅️</button>
+<button id="up">⬆️</button>
+<button id="down">⬇️</button>
+<button id="right">➡️</button>
+</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+
+const camera = new THREE.PerspectiveCamera(
+75, innerWidth/innerHeight, 0.1, 1000
+);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+document.body.appe
